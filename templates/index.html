@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Items</title>
+    <style>body{font-family:system-ui;margin:2rem}form{margin:.75rem 0}</style>
+  </head>
+  <body>
+    <h1>Items</h1>
+    <form method="post" action="/add">
+      <input name="title" placeholder="Add item..." />
+      <button type="submit">Add</button>
+    </form>
+    <ul>
+      {% for r in items %}
+        <li>
+          #{{ r.id }} — {{ r.title }}
+          <form method="post" action="/delete/{{ r.id }}" style="display:inline">
+            <button type="submit">Delete</button>
+          </form>
+        </li>
+      {% else %}
+        <li>No items yet.</li>
+      {% endfor %}
+    </ul>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for cat, msg in messages %}
+            <li><strong>{{ cat }}</strong>: {{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+  </body>
+</html>
